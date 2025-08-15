@@ -5,16 +5,9 @@ struct AppClipContentView: View {
     
     var body: some View {
         ZStack {
-            // Background gradient matching PRD design
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color.black,
-                    Color.black.opacity(0.9)
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            // Beautiful light gradient background
+            AnimatedGradientView()
+                .ignoresSafeArea()
             
             switch appState.currentView {
             case .intro, .wallet:
@@ -30,7 +23,7 @@ struct AppClipContentView: View {
             }
         }
         .animation(.easeInOut(duration: 0.3), value: appState.currentView)
-        .preferredColorScheme(.dark) // Force dark mode per PRD
+        .preferredColorScheme(.light) // Beautiful light theme
     }
 }
 
@@ -152,6 +145,30 @@ struct ErrorView: View {
 }
 
 // PrimaryButtonStyle removed - using the one from WalletFlowView
+
+// MARK: - Animated Gradient Background
+struct AnimatedGradientView: View {
+    @State private var animateGradient = false
+    
+    var body: some View {
+        LinearGradient(
+            gradient: Gradient(colors: [
+                Color(red: 0.4, green: 0.49, blue: 0.92), // #667eea
+                Color(red: 0.46, green: 0.29, blue: 0.64), // #764ba2  
+                Color(red: 0.94, green: 0.58, blue: 0.98), // #f093fb
+                Color(red: 0.96, green: 0.34, blue: 0.42), // #f5576c
+                Color(red: 0.31, green: 0.67, blue: 1.0)   // #4facfe
+            ]),
+            startPoint: animateGradient ? .topLeading : .bottomTrailing,
+            endPoint: animateGradient ? .bottomTrailing : .topLeading
+        )
+        .onAppear {
+            withAnimation(.linear(duration: 12.0).repeatForever(autoreverses: false)) {
+                animateGradient.toggle()
+            }
+        }
+    }
+}
 
 #Preview {
     AppClipContentView()

@@ -25,32 +25,18 @@ struct WalletFlowView: View {
     }
     
     var body: some View {
-        ZStack {
-            // Background gradient
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color.black,
-                    Color.black.opacity(0.9)
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+        VStack {
+            Spacer() // Center content vertically
             
-            VStack(spacing: 40) {
+            VStack(spacing: 32) {
                 // Minimal header - just auth methods
                 VStack(spacing: 20) {
                     // No title, no icon - just the auth buttons
                 }
                 
-                if appState.walletReady {
+                if appState.walletReady && appState.userInfo != nil {
                     WalletDisplayView(
-                        userInfo: appState.userInfo ?? WalletUserInfo(
-                            userId: "Guest User",
-                            primaryEvmAddress: "0x0000000000000000000000000000000000000000",
-                            email: "No email",
-                            accessToken: "demo"
-                        ),
+                        userInfo: appState.userInfo!,
                         onSignOut: {
                             print("🚪 Sign out requested")
                             signOutUser()
@@ -70,14 +56,28 @@ struct WalletFlowView: View {
                                             }
                                         }) {
                                             Text(method.rawValue)
-                                                .font(.system(size: 14, weight: .medium))
-                                                .foregroundColor(selectedAuthMethod == method ? .white : .white.opacity(0.7))
-                                                .padding(.horizontal, 20)
-                                                .padding(.vertical, 12)
+                                                .font(.system(size: 15, weight: .semibold))
+                                                .foregroundColor(selectedAuthMethod == method ? .white : Color.primary.opacity(0.7))
+                                                .padding(.horizontal, 24)
+                                                .padding(.vertical, 14)
                                                 .background(
-                                                    RoundedRectangle(cornerRadius: 8)
-                                                        .fill(selectedAuthMethod == method ? Color.blue : Color.white.opacity(0.1))
-                                                        .animation(.easeInOut(duration: 0.2), value: selectedAuthMethod)
+                                                    RoundedRectangle(cornerRadius: 12)
+                                                        .fill(selectedAuthMethod == method ? 
+                                                            LinearGradient(
+                                                                gradient: Gradient(colors: [
+                                                                    Color(red: 0.4, green: 0.49, blue: 0.92),
+                                                                    Color(red: 0.46, green: 0.29, blue: 0.64)
+                                                                ]),
+                                                                startPoint: .leading,
+                                                                endPoint: .trailing
+                                                            ) : 
+                                                            LinearGradient(
+                                                                gradient: Gradient(colors: [Color.white.opacity(0.6)]),
+                                                                startPoint: .leading,
+                                                                endPoint: .trailing
+                                                            )
+                                                        )
+                                                        .animation(.easeInOut(duration: 0.3), value: selectedAuthMethod)
                                                 )
                                         }
                                     }
@@ -233,9 +233,10 @@ struct WalletFlowView: View {
                     } // End of login UI else block
                 }
                 
-                Spacer()
             }
             .padding(24)
+            
+            Spacer() // Center content vertically
         }
         .onAppear {
             print("📊 Native wallet flow appeared")
@@ -425,7 +426,7 @@ extension WalletFlowView {
     private func initializeCDP() {
         print("🔧 Initializing CDP...")
         
-        guard let url = URL(string: "https://embedded-wallet-qec3ofwo7-onchaincommerces-projects.vercel.app/?projectId=457976ad-1669-44b0-b45c-bd49357c336d&native=true&clip=true") else {
+        guard let url = URL(string: "https://embedded-wallet-8bfioj2fs-onchaincommerces-projects.vercel.app/?projectId=457976ad-1669-44b0-b45c-bd49357c336d&native=true&clip=true") else {
             print("❌ Invalid URL")
             return
         }
@@ -1009,10 +1010,15 @@ struct WalletDisplayView: View {
 struct CustomTextFieldStyle: TextFieldStyle {
     func _body(configuration: TextField<Self._Label>) -> some View {
         configuration
-            .padding(16)
-            .background(Color(.systemGray6))
-            .cornerRadius(12)
-            .font(.system(size: 16))
+            .padding(18)
+            .background(Color.white.opacity(0.8))
+            .cornerRadius(16)
+            .font(.system(size: 16, weight: .medium))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16)
+                    .stroke(Color.white.opacity(0.5), lineWidth: 2)
+            )
+            .shadow(color: Color.black.opacity(0.1), radius: 8, x: 0, y: 4)
     }
 }
 
@@ -1071,16 +1077,27 @@ class WebViewDelegate: NSObject, WKNavigationDelegate {
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 16, weight: .semibold))
+            .font(.system(size: 17, weight: .bold))
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 16)
+            .padding(.vertical, 18)
             .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color.blue)
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(
+                        LinearGradient(
+                            gradient: Gradient(colors: [
+                                Color(red: 0.4, green: 0.49, blue: 0.92), // #667eea
+                                Color(red: 0.46, green: 0.29, blue: 0.64), // #764ba2
+                                Color(red: 0.96, green: 0.34, blue: 0.42)   // #f5576c
+                            ]),
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    )
                     .opacity(configuration.isPressed ? 0.8 : 1.0)
+                    .shadow(color: Color(red: 0.4, green: 0.49, blue: 0.92).opacity(0.4), radius: 12, x: 0, y: 6)
             )
-            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
-            .animation(.easeInOut(duration: 0.1), value: configuration.isPressed)
+            .scaleEffect(configuration.isPressed ? 0.96 : 1.0)
+            .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
     }
 } 
