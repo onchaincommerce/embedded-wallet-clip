@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Embedded Wallet</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body { 
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif; 
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  color: #fff; 
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  line-height: 1.5;
+}
+
+.container {
+  background: rgba(20, 20, 22, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 32px 24px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+}
+
+/* New: Auth method selector */
+.auth-method-selector {
+  display: flex;
+  background: rgba(30, 30, 32, 0.6);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.method-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.method-btn.active {
+  background: rgba(0, 122, 255, 0.2);
+  color: #007AFF;
+  border: 1px solid rgba(0, 122, 255, 0.3);
+}
+
+.method-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.input {
+  width: 100%;
+  background: rgba(30, 30, 32, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 400;
+  transition: all 0.2s ease;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.input:focus {
+  border-color: #007AFF;
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+  background: rgba(30, 30, 32, 1);
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Hidden input styling */
+.input.hidden {
+  display: none;
+}
+
+.button {
+  width: 100%;
+  background: linear-gradient(135deg, #007AFF 0%, #0056CC 100%);
+  border: none;
+  color: #fff;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 122, 255, 0.3);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+}
+
+.section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.section.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.section.hidden {
+  display: none;
+}
+
+.wallet-summary {
+  background: rgba(0, 208, 132, 0.1);
+  border: 1px solid rgba(0, 208, 132, 0.2);
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.wallet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.wallet-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #00D084;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #00D084;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.balance-section {
+  margin-bottom: 16px;
+}
+
+.balance-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+}
+
+.balance-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+.wallet-details {
+  display: grid;
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 500;
+  font-family: 'SF Mono', Monaco, monospace;
+  text-align: right;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail-value.email {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+}
+
+.logout-button {
+  margin-top: 8px;
+}
+
+.status {
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.status-info {
+  background: rgba(0, 122, 255, 0.1);
+  border: 1px solid rgba(0, 122, 255, 0.2);
+  color: #007AFF;
+}
+
+.status-success {
+  background: rgba(0, 208, 132, 0.1);
+  border: 1px solid rgba(0, 208, 132, 0.2);
+  color: #00D084;
+}
+
+.status-error {
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+  color: #FF6B6B;
+}
+
+.status.hidden {
+  display: none;
+}
+
+.otp-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #007AFF;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* App Clip optimizations */
+@media (max-width: 414px) {
+  .container {
+    padding: 24px 20px;
+    margin: 8px;
+    max-width: calc(100vw - 16px);
+  }
+  
+  .title {
+    font-size: 22px;
+  }
+  
+  .input, .button {
+    padding: 14px 18px;
+    font-size: 16px;
+  }
+  
+  .balance-value {
+    font-size: 20px;
+  }
+  
+  .auth-method-selector {
+    margin-bottom: 16px;
+  }
+  
+  .method-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 600px) {
+  body {
+    padding: 8px;
+  }
+  
+  .container {
+    padding: 20px 18px;
+  }
+  
+  .header {
+    margin-bottom: 24px;
+  }
+  
+  .balance-value {
+    font-size: 20px;
+  }
+}
+
+/* Compact mode for App Clip */
+@media (max-height: 500px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .header {
+    margin-bottom: 16px;
+  }
+  
+  .wallet-summary {
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  
+  .balance-section {
+    margin-bottom: 12px;
+  }
+  
+  .balance-value {
+    font-size: 18px;
+  }
+  
+  .auth-method-selector {
+    margin-bottom: 12px;
+  }
+}
+
+/* Performance optimizations for App Clip */
+.container {
+  will-change: transform;
+}
+
+.section {
+  contain: layout style paint;
+}
+
+.loading {
+  contain: layout style paint;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1 class="title">Wallet</h1>
+    <p class="subtitle">Secure authentication</p>
+  </div>
+  
+  <div id="loginSection" class="section active">
+    <!-- Auth method selector -->
+    <div class="auth-method-selector">
+      <button id="emailMethod" class="method-btn active">Email</button>
+      <button id="smsMethod" class="method-btn">SMS</button>
+    </div>
+    
+    <div class="form-group">
+      <input id="email" type="email" class="input" placeholder="Enter your email" autocomplete="email" />
+      <input id="phone" type="tel" class="input hidden" placeholder="Enter your phone number" autocomplete="tel" />
+    </div>
+    <button id="sendBtn" class="button">Send Code</button>
+  </div>
+  
+  <div id="otpSection" class="section hidden">
+    <div class="form-group">
+      <div class="otp-grid">
+        <input id="otp" type="text" class="input" placeholder="Enter 6-digit code" maxlength="6" inputmode="numeric" autocomplete="one-time-code" />
+        <button id="verifyBtn" class="button" style="width: auto; padding: 16px 20px;">Verify</button>
+      </div>
+    </div>
+    <button id="backBtn" class="button button-secondary">Back</button>
+  </div>
+  
+  <div id="walletSection" class="section hidden">
+    <div class="wallet-summary fade-in">
+      <div class="wallet-header">
+        <div class="wallet-status">
+          <span class="status-dot"></span>
+          Connected
+        </div>
+      </div>
+      
+      <div class="balance-section">
+        <div class="balance-label">Balance</div>
+        <div class="balance-value" id="balanceValue">0.00 ETH</div>
+      </div>
+      
+      <div class="wallet-details">
+        <div class="detail-row">
+          <span class="detail-label">Address</span>
+          <span class="detail-value" id="walletAddress">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Email</span>
+          <span class="detail-value email" id="userEmail">—</span>
+        </div>
+      </div>
+      
+      <button id="logoutBtn" class="button button-secondary logout-button">Logout</button>
+    </div>
+  </div>
+  
+  <div id="status" class="status status-info">Initializing...</div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html> 

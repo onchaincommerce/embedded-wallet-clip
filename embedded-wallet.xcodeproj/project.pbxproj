@@ -9,6 +9,10 @@
 /* Begin PBXBuildFile section */
 		CA2D6B2D2E47A757001BEB40 /* embedded-wallet MessagesExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CA2D6B2C2E47A757001BEB40 /* embedded-wallet MessagesExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		CA2D6B322E47A757001BEB40 /* Messages.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CA2D6B312E47A757001BEB40 /* Messages.framework */; };
+		CA2D6B9B2E4F8484001BEB40 /* WalletFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2D6B972E4F8484001BEB40 /* WalletFlowView.swift */; };
+		CA2D6B9C2E4F8484001BEB40 /* TestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2D6B982E4F8484001BEB40 /* TestView.swift */; };
+		CA2D6B9D2E4F8484001BEB40 /* AppClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2D6B992E4F8484001BEB40 /* AppClipApp.swift */; };
+		CA2D6B9E2E4F8484001BEB40 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2D6B9A2E4F8484001BEB40 /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -18,6 +22,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = CA2D6B2B2E47A757001BEB40;
 			remoteInfo = "embedded-wallet MessagesExtension";
+		};
+		CA2D6B6E2E4ECBD0001BEB40 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA2D6B1D2E47A756001BEB40 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CA2D6B5B2E4ECBCF001BEB40;
+			remoteInfo = "Embedded Wallet";
+		};
+		CA2D6B782E4ECBD0001BEB40 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA2D6B1D2E47A756001BEB40 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CA2D6B5B2E4ECBCF001BEB40;
+			remoteInfo = "Embedded Wallet";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -39,6 +57,13 @@
 		CA2D6B232E47A756001BEB40 /* embedded-wallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "embedded-wallet.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA2D6B2C2E47A757001BEB40 /* embedded-wallet MessagesExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "embedded-wallet MessagesExtension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA2D6B312E47A757001BEB40 /* Messages.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Messages.framework; path = System/Library/Frameworks/Messages.framework; sourceTree = SDKROOT; };
+		CA2D6B5C2E4ECBCF001BEB40 /* Embedded Wallet Clip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Embedded Wallet Clip.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA2D6B6D2E4ECBD0001BEB40 /* Embedded WalletTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Embedded WalletTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA2D6B772E4ECBD0001BEB40 /* Embedded WalletUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Embedded WalletUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA2D6B972E4F8484001BEB40 /* WalletFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WalletFlowView.swift; path = "embedded-wallet Clip/WalletFlowView.swift"; sourceTree = "<group>"; };
+		CA2D6B982E4F8484001BEB40 /* TestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TestView.swift; path = "embedded-wallet Clip/TestView.swift"; sourceTree = "<group>"; };
+		CA2D6B992E4F8484001BEB40 /* AppClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppClipApp.swift; path = "embedded-wallet Clip/AppClipApp.swift"; sourceTree = "<group>"; };
+		CA2D6B9A2E4F8484001BEB40 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = "embedded-wallet Clip/ContentView.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -48,6 +73,16 @@
 				Info.plist,
 			);
 			target = CA2D6B2B2E47A757001BEB40 /* embedded-wallet MessagesExtension */;
+		};
+		CA2D6B7F2E4ECBD0001BEB40 /* Exceptions for "Embedded Wallet" folder in "Embedded Wallet Clip" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				ContentView.swift,
+				Embedded_WalletApp.swift,
+				Info.plist,
+				WalletFlowView.swift,
+			);
+			target = CA2D6B5B2E4ECBCF001BEB40 /* Embedded Wallet Clip */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -65,6 +100,24 @@
 			path = "embedded-wallet MessagesExtension";
 			sourceTree = "<group>";
 		};
+		CA2D6B5D2E4ECBCF001BEB40 /* Embedded Wallet */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CA2D6B7F2E4ECBD0001BEB40 /* Exceptions for "Embedded Wallet" folder in "Embedded Wallet Clip" target */,
+			);
+			path = "Embedded Wallet";
+			sourceTree = "<group>";
+		};
+		CA2D6B702E4ECBD0001BEB40 /* Embedded WalletTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Embedded WalletTests";
+			sourceTree = "<group>";
+		};
+		CA2D6B7A2E4ECBD0001BEB40 /* Embedded WalletUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Embedded WalletUITests";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -76,14 +129,42 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CA2D6B592E4ECBCF001BEB40 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA2D6B6A2E4ECBD0001BEB40 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA2D6B742E4ECBD0001BEB40 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		CA2D6B1C2E47A756001BEB40 = {
 			isa = PBXGroup;
 			children = (
+				CA2D6B992E4F8484001BEB40 /* AppClipApp.swift */,
+				CA2D6B9A2E4F8484001BEB40 /* ContentView.swift */,
+				CA2D6B982E4F8484001BEB40 /* TestView.swift */,
+				CA2D6B972E4F8484001BEB40 /* WalletFlowView.swift */,
 				CA2D6B252E47A756001BEB40 /* embedded-wallet */,
 				CA2D6B332E47A757001BEB40 /* embedded-wallet MessagesExtension */,
+				CA2D6B5D2E4ECBCF001BEB40 /* Embedded Wallet */,
+				CA2D6B702E4ECBD0001BEB40 /* Embedded WalletTests */,
+				CA2D6B7A2E4ECBD0001BEB40 /* Embedded WalletUITests */,
 				CA2D6B302E47A757001BEB40 /* Frameworks */,
 				CA2D6B242E47A756001BEB40 /* Products */,
 			);
@@ -94,6 +175,9 @@
 			children = (
 				CA2D6B232E47A756001BEB40 /* embedded-wallet.app */,
 				CA2D6B2C2E47A757001BEB40 /* embedded-wallet MessagesExtension.appex */,
+				CA2D6B5C2E4ECBCF001BEB40 /* Embedded Wallet Clip.app */,
+				CA2D6B6D2E4ECBD0001BEB40 /* Embedded WalletTests.xctest */,
+				CA2D6B772E4ECBD0001BEB40 /* Embedded WalletUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -153,6 +237,74 @@
 			productReference = CA2D6B2C2E47A757001BEB40 /* embedded-wallet MessagesExtension.appex */;
 			productType = "com.apple.product-type.app-extension.messages";
 		};
+		CA2D6B5B2E4ECBCF001BEB40 /* Embedded Wallet Clip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA2D6B802E4ECBD0001BEB40 /* Build configuration list for PBXNativeTarget "Embedded Wallet Clip" */;
+			buildPhases = (
+				CA2D6B582E4ECBCF001BEB40 /* Sources */,
+				CA2D6B592E4ECBCF001BEB40 /* Frameworks */,
+				CA2D6B5A2E4ECBCF001BEB40 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CA2D6B5D2E4ECBCF001BEB40 /* Embedded Wallet */,
+			);
+			name = "Embedded Wallet Clip";
+			packageProductDependencies = (
+			);
+			productName = "Embedded Wallet";
+			productReference = CA2D6B5C2E4ECBCF001BEB40 /* Embedded Wallet Clip.app */;
+			productType = "com.apple.product-type.application.on-demand-install-capable";
+		};
+		CA2D6B6C2E4ECBD0001BEB40 /* Embedded WalletTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA2D6B832E4ECBD0001BEB40 /* Build configuration list for PBXNativeTarget "Embedded WalletTests" */;
+			buildPhases = (
+				CA2D6B692E4ECBD0001BEB40 /* Sources */,
+				CA2D6B6A2E4ECBD0001BEB40 /* Frameworks */,
+				CA2D6B6B2E4ECBD0001BEB40 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CA2D6B6F2E4ECBD0001BEB40 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CA2D6B702E4ECBD0001BEB40 /* Embedded WalletTests */,
+			);
+			name = "Embedded WalletTests";
+			packageProductDependencies = (
+			);
+			productName = "Embedded WalletTests";
+			productReference = CA2D6B6D2E4ECBD0001BEB40 /* Embedded WalletTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CA2D6B762E4ECBD0001BEB40 /* Embedded WalletUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA2D6B862E4ECBD0001BEB40 /* Build configuration list for PBXNativeTarget "Embedded WalletUITests" */;
+			buildPhases = (
+				CA2D6B732E4ECBD0001BEB40 /* Sources */,
+				CA2D6B742E4ECBD0001BEB40 /* Frameworks */,
+				CA2D6B752E4ECBD0001BEB40 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CA2D6B792E4ECBD0001BEB40 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CA2D6B7A2E4ECBD0001BEB40 /* Embedded WalletUITests */,
+			);
+			name = "Embedded WalletUITests";
+			packageProductDependencies = (
+			);
+			productName = "Embedded WalletUITests";
+			productReference = CA2D6B772E4ECBD0001BEB40 /* Embedded WalletUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -168,6 +320,17 @@
 					};
 					CA2D6B2B2E47A757001BEB40 = {
 						CreatedOnToolsVersion = 16.2;
+					};
+					CA2D6B5B2E4ECBCF001BEB40 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					CA2D6B6C2E4ECBD0001BEB40 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = CA2D6B5B2E4ECBCF001BEB40;
+					};
+					CA2D6B762E4ECBD0001BEB40 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = CA2D6B5B2E4ECBCF001BEB40;
 					};
 				};
 			};
@@ -187,6 +350,9 @@
 			targets = (
 				CA2D6B222E47A756001BEB40 /* embedded-wallet */,
 				CA2D6B2B2E47A757001BEB40 /* embedded-wallet MessagesExtension */,
+				CA2D6B5B2E4ECBCF001BEB40 /* Embedded Wallet Clip */,
+				CA2D6B6C2E4ECBD0001BEB40 /* Embedded WalletTests */,
+				CA2D6B762E4ECBD0001BEB40 /* Embedded WalletUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -206,10 +372,56 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CA2D6B5A2E4ECBCF001BEB40 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA2D6B6B2E4ECBD0001BEB40 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA2D6B752E4ECBD0001BEB40 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		CA2D6B282E47A757001BEB40 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA2D6B582E4ECBCF001BEB40 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA2D6B9B2E4F8484001BEB40 /* WalletFlowView.swift in Sources */,
+				CA2D6B9C2E4F8484001BEB40 /* TestView.swift in Sources */,
+				CA2D6B9D2E4F8484001BEB40 /* AppClipApp.swift in Sources */,
+				CA2D6B9E2E4F8484001BEB40 /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA2D6B692E4ECBD0001BEB40 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA2D6B732E4ECBD0001BEB40 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -223,6 +435,16 @@
 			isa = PBXTargetDependency;
 			target = CA2D6B2B2E47A757001BEB40 /* embedded-wallet MessagesExtension */;
 			targetProxy = CA2D6B2E2E47A757001BEB40 /* PBXContainerItemProxy */;
+		};
+		CA2D6B6F2E4ECBD0001BEB40 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CA2D6B5B2E4ECBCF001BEB40 /* Embedded Wallet Clip */;
+			targetProxy = CA2D6B6E2E4ECBD0001BEB40 /* PBXContainerItemProxy */;
+		};
+		CA2D6B792E4ECBD0001BEB40 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CA2D6B5B2E4ECBCF001BEB40 /* Embedded Wallet Clip */;
+			targetProxy = CA2D6B782E4ECBD0001BEB40 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -438,6 +660,150 @@
 			};
 			name = Release;
 		};
+		CA2D6B812E4ECBD0001BEB40 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "embedded-wallet Clip/embedded-wallet Clip.entitlements";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Embedded Wallet/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 8DMZKXK684;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Embedded Wallet/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "___ASSOCIATEDTARGET_bundleDisplayName___";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cdp-wallet.embedded-wallet.Clip";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Embedded Wallet Clip Development";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CA2D6B822E4ECBD0001BEB40 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "embedded-wallet Clip/embedded-wallet Clip.entitlements";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Embedded Wallet/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 8DMZKXK684;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Embedded Wallet/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "___ASSOCIATEDTARGET_bundleDisplayName___";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cdp-wallet.embedded-wallet.Clip";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Embedded Wallet Clip Development";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CA2D6B842E4ECBD0001BEB40 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8DMZKXK684;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cdp-wallet.Embedded-WalletTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Embedded Wallet.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Embedded Wallet";
+			};
+			name = Debug;
+		};
+		CA2D6B852E4ECBD0001BEB40 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8DMZKXK684;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cdp-wallet.Embedded-WalletTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Embedded Wallet.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Embedded Wallet";
+			};
+			name = Release;
+		};
+		CA2D6B872E4ECBD0001BEB40 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8DMZKXK684;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cdp-wallet.Embedded-WalletUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Embedded Wallet";
+			};
+			name = Debug;
+		};
+		CA2D6B882E4ECBD0001BEB40 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8DMZKXK684;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cdp-wallet.Embedded-WalletUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Embedded Wallet";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -464,6 +830,33 @@
 			buildConfigurations = (
 				CA2D6B442E47A758001BEB40 /* Debug */,
 				CA2D6B452E47A758001BEB40 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA2D6B802E4ECBD0001BEB40 /* Build configuration list for PBXNativeTarget "Embedded Wallet Clip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA2D6B812E4ECBD0001BEB40 /* Debug */,
+				CA2D6B822E4ECBD0001BEB40 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA2D6B832E4ECBD0001BEB40 /* Build configuration list for PBXNativeTarget "Embedded WalletTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA2D6B842E4ECBD0001BEB40 /* Debug */,
+				CA2D6B852E4ECBD0001BEB40 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA2D6B862E4ECBD0001BEB40 /* Build configuration list for PBXNativeTarget "Embedded WalletUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA2D6B872E4ECBD0001BEB40 /* Debug */,
+				CA2D6B882E4ECBD0001BEB40 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -1,0 +1,20 @@
+{
+  "name": "embedded-wallet",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "vite build && cp dist/main.js main.js",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@coinbase/cdp-core": "^0.0.19"
+  },
+  "devDependencies": {
+    "vite": "^6.0.5"
+  }
+}
